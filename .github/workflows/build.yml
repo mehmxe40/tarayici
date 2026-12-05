@@ -1,0 +1,33 @@
+name: Exe Olustur
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main", "master" ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Dosyalari Al
+        uses: actions/checkout@v4
+
+      - name: Bulutta Python Kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Kutuphaneleri Yukle
+        run: |
+          python -m pip install --upgrade pip
+          pip install PyQt5 PyQtWebEngine pyinstaller
+
+      - name: EXE Olustur
+        run: |
+          pyinstaller --noconsole --onedir --name HafifTarayici hafif_tarayici.py
+
+      - name: Ciktiyi Indirilebilir Yap
+        uses: actions/upload-artifact@v4
+        with:
+          name: HafifTarayici-Windows
+          path: dist/HafifTarayici
